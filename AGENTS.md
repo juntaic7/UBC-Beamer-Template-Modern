@@ -60,14 +60,17 @@ Minimal deck:
 - Logo: never add, move, recolour or resize a UBC logo, and never use `\logo`
   or `\titlegraphic`. The theme places exactly one UBC mark per slide.
 - Do not edit `assets/` or `fonts/`.
-- Compile with XeLaTeX (the default of `latexmk` here and of the check script).
+- Compile with XeLaTeX through `latexmk` or the check script. A bare
+  `xelatex deck.tex` does not find the theme in `style/`.
 - A frame that contains `verbatim`, `\verb` or `lstlisting` needs `[fragile]`.
 
 ## Decks in another folder
 
-The theme looks for `assets/` and `fonts/` next to the deck. For a deck
-elsewhere, give both paths (with a trailing slash) and build with the check
-script, which adds this folder to `TEXINPUTS`:
+The theme files are in `style/`; `latexmkrc` and the check script put that
+folder on the TeX search path, so `\usetheme{ubc}` works for decks in this
+folder. The theme looks for `assets/` and `fonts/` next to the deck. For a
+deck elsewhere, give both paths (with a trailing slash) and build with the
+check script, which adds `style/` to `TEXINPUTS`:
 
 ```latex
 \usetheme[assetpath=../../assets/, fontpath=../../fonts/]{ubc}
@@ -77,11 +80,11 @@ script, which adds this folder to `TEXINPUTS`:
 
 | File | Holds |
 |------|-------|
-| `beamerthemeubc.sty` | options; loads the four files below |
-| `beamercolorthemeubc.sty` | palette, light / dark / standout colour sets |
-| `beamerfontthemeubc.sty` | font selection and all font sizes |
-| `beamerinnerthemeubc.sty` | lists, blocks, captions, `\ubcquote`, `\ubcnumber`, `\ubclabel` |
-| `beamerouterthemeubc.sty` | frame title, footer, logo placement, cover, section, standout and closing slides |
+| `style/beamerthemeubc.sty` | options; loads the four files below |
+| `style/beamercolorthemeubc.sty` | palette, light / dark / standout colour sets |
+| `style/beamerfontthemeubc.sty` | font selection and all font sizes |
+| `style/beamerinnerthemeubc.sty` | lists, blocks, captions, `\ubcquote`, `\ubcnumber`, `\ubclabel` |
+| `style/beamerouterthemeubc.sty` | frame title, footer, logo placement, cover, section, standout and closing slides |
 
 After any change run `sh tools/check_deck.sh demo.tex --png` and
 `sh tools/check_deck.sh template.tex`, inspect the images, and keep `README.md`

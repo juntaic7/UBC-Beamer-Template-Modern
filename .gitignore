@@ -1,0 +1,41 @@
+# LaTeX build files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.vrb
+*.xdv
+
+# PDFs built from your own decks (demo.pdf is tracked as the preview)
+*.pdf
+!demo.pdf
+!assets/*.pdf
+
+# Output of tools/check_deck.sh
+*.build.txt
+*-slides/
+# ...but keep the agent skill, whose folder name also ends in -slides
+!.agents/skills/ubc-beamer-slides/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+__MACOSX/
+
+# Python (tools/)
+__pycache__/
+*.pyc

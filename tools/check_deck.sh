@@ -21,9 +21,9 @@ base=$(basename "$1" .tex)
 png=${2:-}
 
 cd "$dir" || exit 2
-# make the theme files findable from any folder (the trailing colon keeps
-# the standard TeX search path)
-TEXINPUTS="$root:${TEXINPUTS:-}"
+# make the theme files in style/ findable from any folder (the trailing colon
+# keeps the standard TeX search path)
+TEXINPUTS="$root/style:${TEXINPUTS:-}"
 export TEXINPUTS
 
 latexmk -xelatex -interaction=nonstopmode -halt-on-error "$base.tex" \

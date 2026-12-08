@@ -1,5 +1,5 @@
 % demo.tex -- a tour of the UBC beamer theme.
-% Build:  latexmk demo      (XeLaTeX, see .latexmkrc)   or   xelatex demo  (twice)
+% Build:  latexmk demo      (XeLaTeX; latexmkrc adds style/ to the search path)
 \documentclass[aspectratio=169]{beamer}
 
 \usetheme{ubc}
@@ -60,8 +60,8 @@
       \item \verb|\closingframe| ends on the UBC signature
     \end{itemize}
   \end{block}
-  \small Keep \texttt{assets/} and \texttt{fonts/} next to the theme
-  files and the deck builds anywhere.
+  \small Keep \texttt{style/}, \texttt{assets/}, \texttt{fonts/} and
+  \texttt{latexmkrc} with the deck and it builds anywhere.
 \end{column}
 \end{columns}
 \end{codeframe}

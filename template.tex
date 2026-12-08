@@ -1,11 +1,12 @@
 % template.tex -- starting point for a new talk with the UBC beamer theme.
 %
-% Build:  latexmk template      (XeLaTeX, see .latexmkrc)
-%    or:  xelatex template      (run twice)
+% Build:  latexmk template      (XeLaTeX; latexmkrc adds style/ to the search path)
+%    or:  TEXINPUTS=./style//: xelatex template      (run twice)
 %
-% Keep this file next to the beamer*themeubc.sty files and the assets/ and
-% fonts/ folders, or point the theme at them:
+% Keep this file in the folder that holds style/, assets/, fonts/ and
+% latexmkrc. For a deck somewhere else, point the theme at the folders:
 %   \usetheme[assetpath=../ubc/assets/, fontpath=../ubc/fonts/]{ubc}
+% and build it with  sh tools/check_deck.sh path/to/deck.tex
 \documentclass[aspectratio=169]{beamer}   % aspectratio=43 for 4:3 projectors
 
 \usetheme{ubc}

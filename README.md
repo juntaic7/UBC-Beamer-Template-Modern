@@ -40,14 +40,18 @@ self-contained folder.
 \end{document}
 ```
 
-Copy `template.tex`, keep it next to the `.sty` files, `assets/` and `fonts/`,
-and build with XeLaTeX: `latexmk template` (or `xelatex template` twice).
-`demo.pdf` shows everything.
+Copy `template.tex`, keep it in this folder next to `style/`, `assets/`,
+`fonts/` and `latexmkrc`, and build with `latexmk template`. `demo.pdf` shows
+everything.
+
+The theme files live in `style/`; `latexmkrc` adds that folder to the TeX
+search path. To compile without latexmk, set the path yourself:
+`TEXINPUTS=./style//: xelatex template` (run it twice).
 
 > ⚠️ **We recommend XeLaTeX as the compiler.** pdfLaTeX also works, but it
 > sets the text in Helvetica instead of the bundled Open Sans. On Overleaf the
-> default is pdfLaTeX: upload the whole folder and switch the project's
-> compiler to XeLaTeX in the project settings.
+> default is pdfLaTeX: upload the whole folder, including `latexmkrc`, and
+> switch the project's compiler to XeLaTeX in the project settings.
 
 ## Options
 
