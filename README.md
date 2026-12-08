@@ -1,4 +1,4 @@
-# UBC Theme Beamer Template
+# UBC Theme Beamer Template (Agent-Ready)
 
 [![Built by Claude](https://img.shields.io/badge/Built_by-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai)
 [![LaTeX beamer](https://img.shields.io/badge/LaTeX-beamer-002145?logo=latex&logoColor=white)](demo.pdf)
