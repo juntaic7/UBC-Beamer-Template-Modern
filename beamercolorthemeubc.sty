@@ -1,0 +1,162 @@
+%% beamercolorthemeubc.sty
+%% Colour theme of the UBC beamer theme.
+%%
+%% Palette: UBC Brand Visual Identity Rules (2024, v1.4), section 2.3, and
+%% https://brand.ubc.ca/guidelines/downloads/ubc-colour-and-fonts/
+%%
+%% Contrast pairs follow the WCAG 2.0 AA list on the brand site:
+%%   on UBC Blue ........ white, PMS 2975, PMS 297, PMS 298
+%%   on white ........... UBC Blue, PMS 2935
+%%   on PMS 2935 / 3005 . white
+%%   on PMS 2995 .. 2975  UBC Blue
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamercolorthemeubc}[2026/12/07 v1.0 UBC beamer colour theme]
+
+\mode<presentation>
+
+% ---- Primary palette ---------------------------------------------------------
+\definecolor{ubcblue}{HTML}{002145}   % UBC Blue, PMS 282
+% ---- Secondary palette (always used together with UBC Blue) ------------------
+\definecolor{ubc2935}{HTML}{0055B7}   % PMS 2935
+\definecolor{ubc3005}{HTML}{0077C8}   % PMS 3005
+\definecolor{ubc2995}{HTML}{00A7E1}   % PMS 2995
+\definecolor{ubc298}{HTML}{40B4E5}    % PMS 298
+\definecolor{ubc297}{HTML}{6EC4E8}    % PMS 297
+\definecolor{ubc2975}{HTML}{97D4E9}   % PMS 2975
+
+% ---- Working colours ---------------------------------------------------------
+% ubcaccent is the one colour used for emphasis, bullets and the progress bar.
+% A faculty or school colour may be added as an accent on top of the UBC
+% palette with  \ubcsetaccent{<colour>}  (it must not replace UBC Blue, and it
+% should keep a contrast of at least 4.5:1 against white).
+\colorlet{ubcaccent}{ubc2935}
+\colorlet{ubcmuted}{ubcblue!72}       % secondary text on white (6.4:1)
+\colorlet{ubctint}{ubc2975!20}        % pale panel behind blocks
+\colorlet{ubcline}{ubc2975!60}        % hairlines, table rules, progress track
+\colorlet{ubcfield}{ubc2975!30}       % pale blue field of the cover
+
+% ---- Light (default) palette -------------------------------------------------
+\newif\ifubc@dark
+\newcommand{\ubc@crest}{ubc-crest-blue}
+
+\newcommand{\ubc@lightpalette}{%
+  \ubc@darkfalse
+  \renewcommand{\ubc@crest}{ubc-crest-blue}%
+  \setbeamercolor{normal text}{fg=ubcblue,bg=white}%
+  \setbeamercolor{structure}{fg=ubcaccent}%
+  \setbeamercolor{alerted text}{fg=ubcaccent}%
+  \setbeamercolor{example text}{fg=ubcaccent}%
+  \setbeamercolor{frametitle}{fg=ubcblue}%
+  \setbeamercolor{framesubtitle}{fg=ubcmuted}%
+  \setbeamercolor{ubc kicker}{fg=ubcaccent}%
+  \setbeamercolor{ubc rule}{fg=ubc2995}%
+  \setbeamercolor{ubc muted}{fg=ubcmuted}%
+  \setbeamercolor{footline}{fg=ubcmuted}%
+  \setbeamercolor{ubc framenumber}{fg=ubcblue}%
+  \setbeamercolor{ubc progress}{fg=ubcaccent,bg=ubcline}%
+  \setbeamercolor{itemize item}{fg=ubcaccent}%
+  \setbeamercolor{itemize subitem}{fg=ubcaccent}%
+  \setbeamercolor{itemize subsubitem}{fg=ubcaccent}%
+  \setbeamercolor{enumerate item}{fg=ubcaccent}%
+  \setbeamercolor{enumerate subitem}{fg=ubcaccent}%
+  \setbeamercolor{enumerate subsubitem}{fg=ubcaccent}%
+  \setbeamercolor{description item}{fg=ubcblue}%
+  \setbeamercolor{caption}{fg=ubcmuted}%
+  \setbeamercolor{caption name}{fg=ubcblue}%
+  \setbeamercolor{footnote}{fg=ubcmuted}%
+  \setbeamercolor{footnote mark}{fg=ubcaccent}%
+  \setbeamercolor{bibliography item}{fg=ubcaccent}%
+  \setbeamercolor{bibliography entry author}{fg=ubcblue}%
+  \setbeamercolor{bibliography entry title}{fg=ubcblue}%
+  \setbeamercolor{bibliography entry location}{fg=ubcmuted}%
+  \setbeamercolor{bibliography entry note}{fg=ubcmuted}%
+  \setbeamercolor{section in toc}{fg=ubcblue}%
+  \setbeamercolor{subsection in toc}{fg=ubcmuted}%
+  \setbeamercolor{section number projected}{fg=ubcaccent}%
+  \setbeamercolor{quote}{fg=ubcblue}%
+  \setbeamercolor{quotation}{fg=ubcblue}%
+  \setbeamercolor{button}{fg=white,bg=ubcaccent}%
+  % blocks: title colour, stripe colour (bg of the title) and panel colour
+  \setbeamercolor{block title}{fg=ubcblue,bg=ubcblue}%
+  \setbeamercolor{block body}{fg=ubcblue,bg=ubctint}%
+  \setbeamercolor{block title alerted}{fg=ubcaccent,bg=ubcaccent}%
+  \setbeamercolor{block body alerted}{fg=ubcblue,bg=ubctint}%
+  \setbeamercolor{block title example}{fg=ubcblue,bg=ubc2995}%
+  \setbeamercolor{block body example}{fg=ubcblue,bg=ubctint}%
+  \hypersetup{urlcolor=ubc2935,citecolor=ubc2935}%
+}
+
+% ---- Dark palette: white text on UBC Blue ------------------------------------
+\newcommand{\ubc@darkpalette}{%
+  \ubc@darktrue
+  \renewcommand{\ubc@crest}{ubc-crest-white}%
+  \setbeamercolor{normal text}{fg=white,bg=ubcblue}%
+  \setbeamercolor{structure}{fg=ubc297}%
+  \setbeamercolor{alerted text}{fg=ubc298}%
+  \setbeamercolor{example text}{fg=ubc297}%
+  \setbeamercolor{frametitle}{fg=white}%
+  \setbeamercolor{framesubtitle}{fg=ubc2975}%
+  \setbeamercolor{ubc kicker}{fg=ubc297}%
+  \setbeamercolor{ubc rule}{fg=ubc2995}%
+  \setbeamercolor{ubc muted}{fg=ubc2975}%
+  \setbeamercolor{footline}{fg=ubc2975}%
+  \setbeamercolor{ubc framenumber}{fg=white}%
+  \setbeamercolor{ubc progress}{fg=ubc298,bg=ubc2935!55!ubcblue}%
+  \setbeamercolor{itemize item}{fg=ubc298}%
+  \setbeamercolor{itemize subitem}{fg=ubc298}%
+  \setbeamercolor{itemize subsubitem}{fg=ubc298}%
+  \setbeamercolor{enumerate item}{fg=ubc297}%
+  \setbeamercolor{enumerate subitem}{fg=ubc297}%
+  \setbeamercolor{enumerate subsubitem}{fg=ubc297}%
+  \setbeamercolor{description item}{fg=white}%
+  \setbeamercolor{caption}{fg=ubc2975}%
+  \setbeamercolor{caption name}{fg=white}%
+  \setbeamercolor{footnote}{fg=ubc2975}%
+  \setbeamercolor{footnote mark}{fg=ubc297}%
+  \setbeamercolor{section in toc}{fg=white}%
+  \setbeamercolor{subsection in toc}{fg=ubc2975}%
+  \setbeamercolor{section number projected}{fg=ubc297}%
+  \setbeamercolor{quote}{fg=white}%
+  \setbeamercolor{quotation}{fg=white}%
+  \setbeamercolor{button}{fg=ubcblue,bg=ubc297}%
+  \setbeamercolor{block title}{fg=white,bg=ubc297}%
+  \setbeamercolor{block body}{fg=white,bg=ubc2935!28!ubcblue}%
+  \setbeamercolor{block title alerted}{fg=ubc298,bg=ubc298}%
+  \setbeamercolor{block body alerted}{fg=white,bg=ubc2935!28!ubcblue}%
+  \setbeamercolor{block title example}{fg=ubc2975,bg=ubc2995}%
+  \setbeamercolor{block body example}{fg=white,bg=ubc2935!28!ubcblue}%
+  \hypersetup{urlcolor=ubc297,citecolor=ubc297}%
+}
+
+% ---- Sky palette: UBC Blue text on PMS 2975 (light standout frames) ----------
+\newcommand{\ubc@skypalette}{%
+  \ubc@lightpalette
+  \setbeamercolor{normal text}{fg=ubcblue,bg=ubc2975}%
+  \setbeamercolor{structure}{fg=ubcblue}%
+  \setbeamercolor{alerted text}{fg=ubcblue}%
+  \setbeamercolor{ubc muted}{fg=ubcblue}%
+  \setbeamercolor{ubc rule}{fg=ubcblue}%
+  \setbeamercolor{itemize item}{fg=ubcblue}%
+  \hypersetup{urlcolor=ubcblue,citecolor=ubcblue}%
+}
+
+% ---- Bright palette: white text on PMS 2935 (bright standout frames) ---------
+\newcommand{\ubc@brightpalette}{%
+  \ubc@darkpalette
+  \setbeamercolor{normal text}{fg=white,bg=ubc2935}%
+  \setbeamercolor{structure}{fg=white}%
+  \setbeamercolor{alerted text}{fg=white}%
+  \setbeamercolor{ubc muted}{fg=white}%
+  \setbeamercolor{ubc rule}{fg=white}%
+  \setbeamercolor{itemize item}{fg=white}%
+  \hypersetup{urlcolor=white,citecolor=white}%
+}
+
+\hypersetup{colorlinks=true,linkcolor=,filecolor=,menucolor=}
+\ubc@lightpalette
+
+% \ubcsetaccent{<colour>} -- change the accent colour of light frames
+\newcommand{\ubcsetaccent}[1]{\colorlet{ubcaccent}{#1}\ubc@lightpalette}
+
+\mode<all>
+\endinput

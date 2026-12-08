@@ -1,0 +1,75 @@
+% template.tex -- starting point for a new talk with the UBC beamer theme.
+%
+% Build:  latexmk template      (XeLaTeX, see .latexmkrc)
+%    or:  xelatex template      (run twice)
+%
+% Keep this file next to the beamer*themeubc.sty files and the assets/ and
+% fonts/ folders, or point the theme at them:
+%   \usetheme[assetpath=../ubc/assets/, fontpath=../ubc/fonts/]{ubc}
+\documentclass[aspectratio=169]{beamer}   % aspectratio=43 for 4:3 projectors
+
+\usetheme{ubc}
+% \usetheme[titlestyle=dark]{ubc}         % UBC Blue cover
+% \usetheme[titlelogo=tab]{ubc}           % boxed publication tab instead of the clear crest
+% \usetheme[titlestyle=bar]{ubc}          % pale blue cover with the publication bar
+% \usetheme[sectionpage=none]{ubc}        % no divider frames
+
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+% The cover sets the title in two tiers, like a paper title:
+%   Main Part: Second Part  ->  \title{Main Part}  \subtitle{Second Part}
+% Leave \subtitle out for a one-part title.  \titlelabel is an optional small
+% line above the title (venue, seminar series, kind of talk).
+\titlelabel{Departmental seminar}
+\title{Main Part of the Title}
+\subtitle{Second Part of the Title}
+\author{Your Name}
+\institute{Department or unit}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Introduction}
+
+\begin{frame}{Frame title}{Optional frame subtitle}
+  \begin{itemize}
+    \item A point
+    \item Another point, with \alert{emphasis}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Two columns}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      Text on the left.
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Block title}
+        Text on the right.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\section{Results}
+
+\begin{frame}[standout]
+  The one thing to remember.
+\end{frame}
+
+\closingframe[your.name@ubc.ca]{Thank you}
+
+\appendix
+
+\begin{frame}{Backup}
+  Extra material.
+\end{frame}
+
+\end{document}

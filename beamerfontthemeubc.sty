@@ -1,0 +1,190 @@
+%% beamerfontthemeubc.sty
+%% Font theme of the UBC beamer theme.
+%%
+%% UBC Brand Visual Identity Rules (2024, v1.4), section 2.4:
+%%   primary font ....... Whitney            (licensed; free alternative: Open Sans)
+%%   secondary font ..... Guardian Egyptian  (licensed; free alternative: Merriweather)
+%%   office fall-back ... Arial / Helvetica
+%%
+%% XeLaTeX / LuaLaTeX:  font=auto  uses Whitney when every weight the theme
+%%   needs is installed, otherwise the Open Sans files bundled in fonts/.
+%% pdfLaTeX:  Helvetica (the Arial-compatible fall-back named in the rules).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerfontthemeubc}[2026/12/07 v1.0 UBC beamer font theme]
+
+\RequirePackage{iftex}
+\RequirePackage{etoolbox}
+\providecommand{\ubc@font}{auto}
+\providecommand{\ubc@math}{serif}
+\providecommand{\ubc@fontpath}{fonts/}
+
+\newif\ifubc@unicodefonts
+\ifPDFTeX\else\ubc@unicodefontstrue\fi
+\newif\ifubc@haswhitney
+
+% ==============================================================================
+\ifubc@unicodefonts
+% ==============================================================================
+  \PassOptionsToPackage{no-math}{fontspec}
+  \RequirePackage{fontspec}
+
+  % --- Whitney, as installed from UBC's desktop font package ------------------
+  \newcommand{\ubc@usewhitney}{%
+    \setsansfont{Whitney Book}[
+      ItalicFont     = {Whitney Book Italic},
+      BoldFont       = {Whitney Semibold},
+      BoldItalicFont = {Whitney Semibold Italic}]%
+    \newfontfamily\ubclightfamily{Whitney Light}[
+      ItalicFont = {Whitney Light Italic},
+      BoldFont   = {Whitney Book}]%
+    \newfontfamily\ubcheavyfamily{Whitney Bold}[
+      ItalicFont = {Whitney Bold Italic},
+      BoldFont   = {Whitney Bold}]%
+    \def\ubc@fontname{Whitney}}
+
+  % --- Open Sans, bundled (SIL Open Font License) -----------------------------
+  \newcommand{\ubc@useopensans}{%
+    \setsansfont{OpenSans}[
+      Path = \ubc@fontpath opensans/, Extension = .ttf, Scale = 0.95,
+      UprightFont    = *-Regular,
+      ItalicFont     = *-Italic,
+      BoldFont       = *-SemiBold,
+      BoldItalicFont = *-SemiBoldItalic]%
+    \newfontfamily\ubclightfamily{OpenSans}[
+      Path = \ubc@fontpath opensans/, Extension = .ttf, Scale = 0.95,
+      UprightFont    = *-Light,
+      ItalicFont     = *-LightItalic,
+      BoldFont       = *-Regular,
+      BoldItalicFont = *-Italic]%
+    \newfontfamily\ubcheavyfamily{OpenSans}[
+      Path = \ubc@fontpath opensans/, Extension = .ttf, Scale = 0.95,
+      UprightFont    = *-Bold,
+      ItalicFont     = *-BoldItalic,
+      BoldFont       = *-Bold,
+      BoldItalicFont = *-BoldItalic]%
+    \def\ubc@fontname{Open Sans}}
+
+  % --- A system sans: Arial, Helvetica or a metric-compatible clone -----------
+  \newcommand{\ubc@usesystem}{%
+    \def\ubc@sysfont{}%
+    \@for\ubc@try:={Arial,Helvetica Neue,Helvetica,Liberation Sans,TeX Gyre Heros}\do{%
+      \ifx\ubc@sysfont\@empty
+        \IfFontExistsTF{\ubc@try}{\let\ubc@sysfont\ubc@try}{}%
+      \fi}%
+    \ifx\ubc@sysfont\@empty
+      \PackageWarningNoLine{beamerthemeubc}{No Arial-like system font found;
+        keeping the default sans serif font}%
+      \let\ubclightfamily\sffamily
+      \def\ubcheavyfamily{\sffamily\bfseries}%
+    \else
+      \setsansfont{\ubc@sysfont}[Scale=0.95]%
+      \let\ubclightfamily\sffamily
+      \def\ubcheavyfamily{\sffamily\bfseries}%
+    \fi
+    \let\ubc@fontname\ubc@sysfont}
+
+  % --- Is the whole Whitney set installed? ------------------------------------
+  \ubc@haswhitneytrue
+  \@for\ubc@try:={Whitney Book,Whitney Book Italic,Whitney Semibold,%
+      Whitney Semibold Italic,Whitney Light,Whitney Light Italic,%
+      Whitney Bold,Whitney Bold Italic}\do{%
+    \IfFontExistsTF{\ubc@try}{}{\ubc@haswhitneyfalse}}
+
+  \newcommand{\ubc@opensansorsystem}{%
+    \IfFileExists{\ubc@fontpath opensans/OpenSans-Regular.ttf}
+      {\ubc@useopensans}
+      {\PackageWarningNoLine{beamerthemeubc}{Bundled Open Sans not found in
+         `\ubc@fontpath opensans/' (set fontpath=...); using a system font}%
+       \ubc@usesystem}}
+
+  \ifdefstring{\ubc@font}{whitney}{\ubc@usewhitney}{%
+  \ifdefstring{\ubc@font}{opensans}{\ubc@opensansorsystem}{%
+  \ifdefstring{\ubc@font}{system}{\ubc@usesystem}{%
+    % auto
+    \ifubc@haswhitney\ubc@usewhitney\else\ubc@opensansorsystem\fi}}}
+
+  % --- Serif accent for pull quotes (stand-in for Guardian Egyptian) ----------
+  \IfFileExists{\ubc@fontpath merriweather/Merriweather-Light.ttf}{%
+    \newfontfamily\ubcseriffamily{Merriweather}[
+      Path = \ubc@fontpath merriweather/, Extension = .ttf, Scale = 0.88,
+      UprightFont    = *-Light,
+      ItalicFont     = *-LightItalic,
+      BoldFont       = *-Bold,
+      BoldItalicFont = *-Italic]%
+  }{\let\ubcseriffamily\rmfamily}
+
+  % Latin Modern Mono, sized to sit next to the sans serif
+  \setmonofont{lmmono10-regular.otf}[
+    ItalicFont     = lmmono10-italic.otf,
+    BoldFont       = lmmonolt10-bold.otf,
+    BoldItalicFont = lmmonolt10-boldoblique.otf,
+    Scale = 1.04]
+
+  % letterspaced text for small uppercase labels
+  \newcommand{\ubc@tracked}[1]{{\addfontfeatures{LetterSpace=11}#1}}
+
+% ==============================================================================
+\else  % pdfLaTeX
+% ==============================================================================
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage[scaled=0.92]{helvet}
+  \let\ubclightfamily\sffamily
+  \def\ubcheavyfamily{\sffamily\bfseries}
+  \let\ubcseriffamily\rmfamily
+  \def\ubc@fontname{Helvetica}
+  \newcommand{\ubc@tracked}[1]{#1}
+  \newcommand{\ubc@trackedls}[1]{\textls[110]{#1}}
+  \IfFileExists{letterspace.sty}
+    {\RequirePackage{letterspace}\let\ubc@tracked\ubc@trackedls}{}
+\fi
+
+\PackageInfo{beamerthemeubc}{Sans serif font: \ubc@fontname}
+
+% ---- Math --------------------------------------------------------------------
+\mode<presentation>
+\ifdefstring{\ubc@math}{sans}{}{\usefonttheme[onlymath]{serif}}
+
+% ---- Beamer fonts ------------------------------------------------------------
+\setbeamerfont{normal text}{size=\normalsize}
+\setbeamerfont{structure}{series=\bfseries}
+\setbeamerfont{alerted text}{series=\bfseries}
+
+\setbeamerfont{title}{family=\sffamily,series=\bfseries,size=\fontsize{22}{26.5}}
+\setbeamerfont{ubc title label}{family=\sffamily,series=\bfseries,size=\fontsize{7}{9}}
+\setbeamerfont{subtitle}{family=\sffamily,series=\mdseries,size=\fontsize{14}{18}}
+\setbeamerfont{author}{size=\fontsize{10}{13.5},series=\bfseries}
+\setbeamerfont{institute}{series=\mdseries,size=\fontsize{8.5}{12}}
+\setbeamerfont{date}{series=\mdseries,size=\fontsize{8.5}{12}}
+
+\setbeamerfont{frametitle}{size=\fontsize{15}{18},series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\fontsize{9.5}{12.5},series=\mdseries}
+\setbeamerfont{ubc kicker}{size=\fontsize{6}{8},series=\bfseries}
+\setbeamerfont{footline}{series=\mdseries,size=\fontsize{6.5}{8}}
+\setbeamerfont{ubc framenumber}{size=\fontsize{6.5}{8},series=\bfseries}
+
+\setbeamerfont{ubc section number}{family=\ubclightfamily,series=\mdseries,size=\fontsize{44}{46}}
+\setbeamerfont{ubc section title}{family=\ubclightfamily,series=\mdseries,size=\fontsize{24}{29}}
+\setbeamerfont{ubc section subtitle}{size=\fontsize{9.5}{13}}
+\setbeamerfont{ubc standout}{family=\ubclightfamily,series=\mdseries,size=\fontsize{21}{27.5}}
+\setbeamerfont{ubc closing}{family=\ubclightfamily,series=\mdseries,size=\fontsize{24}{29}}
+
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block body}{size=\small}
+\setbeamerfont{caption}{size=\footnotesize}
+\setbeamerfont{caption name}{size=\footnotesize,series=\bfseries}
+\setbeamerfont{footnote}{size=\scriptsize}
+\setbeamerfont{section in toc}{size=\normalsize,series=\mdseries}
+\setbeamerfont{subsection in toc}{size=\small,series=\mdseries}
+\setbeamerfont{section number projected}{size=\normalsize,series=\bfseries}
+\setbeamerfont{description item}{series=\bfseries}
+\setbeamerfont{quote}{family=\ubcseriffamily,shape=\upshape,size=\normalsize}
+\setbeamerfont{quotation}{family=\ubcseriffamily,shape=\upshape,size=\normalsize}
+\setbeamerfont{bibliography item}{size=\small}
+\setbeamerfont{bibliography entry author}{size=\small,series=\mdseries}
+\setbeamerfont{bibliography entry title}{size=\small,series=\bfseries}
+\setbeamerfont{bibliography entry location}{size=\footnotesize}
+\setbeamerfont{bibliography entry note}{size=\footnotesize}
+\setbeamerfont{button}{size=\scriptsize,series=\bfseries}
+
+\mode<all>
+\endinput

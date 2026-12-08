@@ -1,0 +1,132 @@
+%% beamerinnerthemeubc.sty
+%% Inner theme of the UBC beamer theme: lists, blocks, captions, contents,
+%% quotes and the \titlepage template.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerinnerthemeubc}[2026/12/07 v1.0 UBC beamer inner theme]
+
+\RequirePackage{tikz}
+
+\mode<presentation>
+
+% ---- Lists -------------------------------------------------------------------
+\setlength{\leftmargini}{1.25em}
+\setlength{\leftmarginii}{1.15em}
+\setlength{\leftmarginiii}{1.05em}
+
+\setbeamertemplate{itemize item}{%
+  \tikz[baseline=-.66ex]\fill (0,0) circle[radius=.33ex];}
+\setbeamertemplate{itemize subitem}{%
+  \rule[.52ex]{.85ex}{.13ex}}
+\setbeamertemplate{itemize subsubitem}{%
+  \tikz[baseline=-.64ex]\fill (0,0) circle[radius=.22ex];}
+
+\setbeamertemplate{enumerate item}{%
+  \usebeamerfont{structure}\insertenumlabel.}
+\setbeamertemplate{enumerate subitem}{%
+  \usebeamerfont{structure}\insertenumlabel.\insertsubenumlabel}
+\setbeamertemplate{enumerate subsubitem}{%
+  \usebeamerfont{structure}\insertenumlabel.\insertsubenumlabel.\insertsubsubenumlabel}
+
+% ---- Blocks: tinted panel with a colour stripe on the left ----------------------
+\newsavebox{\ubc@blockbox}
+\newlength{\ubc@blocksep}    \setlength{\ubc@blocksep}{2.6mm}
+\newlength{\ubc@blockstripe} \setlength{\ubc@blockstripe}{1.1mm}
+
+\newcommand{\ubc@blockbegin}[1]{% #1 = <empty> | <space>alerted | <space>example
+  \par\vskip\medskipamount
+  \begin{lrbox}{\ubc@blockbox}%
+  \begin{minipage}[t]{\dimexpr\linewidth-\ubc@blockstripe-2\ubc@blocksep\relax}%
+    \raggedright
+    \ifx\insertblocktitle\@empty\else
+      {\usebeamerfont{block title#1}\usebeamercolor[fg]{block title#1}%
+       \insertblocktitle\par}%
+      \vskip 0.8mm
+    \fi
+    \usebeamerfont{block body#1}\usebeamercolor[fg]{block body#1}%
+    \setlength{\parskip}{.4em}%
+}
+\newcommand{\ubc@blockend}[1]{%
+  \end{minipage}%
+  \end{lrbox}%
+  \noindent\hbox{%
+    {\usebeamercolor{block title#1}\color{bg}\vrule width\ubc@blockstripe}%
+    {\usebeamercolor{block body#1}\setlength{\fboxsep}{\ubc@blocksep}%
+     \colorbox{bg}{\usebox{\ubc@blockbox}}}}%
+  \par\vskip\medskipamount}
+
+\setbeamertemplate{block begin}{\ubc@blockbegin{}}
+\setbeamertemplate{block end}{\ubc@blockend{}}
+\setbeamertemplate{block alerted begin}{\ubc@blockbegin{ alerted}}
+\setbeamertemplate{block alerted end}{\ubc@blockend{ alerted}}
+\setbeamertemplate{block example begin}{\ubc@blockbegin{ example}}
+\setbeamertemplate{block example end}{\ubc@blockend{ example}}
+
+% ---- Table of contents -----------------------------------------------------------
+\setbeamertemplate{section in toc}{%
+  \leavevmode
+  \hbox to 2.1em{\usebeamerfont{section number projected}%
+    \usebeamercolor[fg]{section number projected}%
+    \ifnum\inserttocsectionnumber<10 0\fi\inserttocsectionnumber\hfil}%
+  \inserttocsection\par}
+\setbeamertemplate{subsection in toc}{%
+  \leavevmode\hskip 2.1em\inserttocsubsection\par}
+\setbeamertemplate{subsubsection in toc}{%
+  \leavevmode\hskip 3.2em\inserttocsubsubsection\par}
+
+% ---- Captions, footnotes, bibliography -------------------------------------------
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{caption label separator}{\enspace}
+\setlength{\abovecaptionskip}{2mm}
+\setlength{\belowcaptionskip}{0pt}
+
+\setbeamertemplate{footnote}{%
+  \parindent 0pt\noindent\raggedright
+  \usebeamercolor[fg]{footnote}%
+  \hbox to 1em{\usebeamercolor[fg]{footnote mark}\insertfootnotemark\hfil}%
+  \insertfootnotetext\par}
+\renewcommand{\footnoterule}{%
+  \kern-3pt{\usebeamercolor[fg]{ubc rule}\hrule width 11mm height .6pt}\kern 2.4pt}
+
+\setbeamertemplate{bibliography item}{\insertbiblabel}
+
+% ---- Quotes: serif accent --------------------------------------------------------
+\setbeamertemplate{quote begin}{\setlength{\leftmargini}{1.2em}}
+\setbeamertemplate{quotation begin}{\setlength{\leftmargini}{1.2em}}
+
+% \ubcquote[<attribution>]{<text>} -- a pull quote in the serif accent face
+\newcommand{\ubcquote}[2][]{%
+  \par\begingroup
+  \setlength{\leftskip}{0pt}\raggedright
+  {\usebeamercolor[fg]{ubc rule}\hrule width 11mm height 1.3pt}\vskip 3mm
+  {\usebeamerfont{quote}\fontsize{13}{19.5}\selectfont
+   \usebeamercolor[fg]{quote}#2\par}%
+  \ifstrempty{#1}{}{\vskip 2.6mm
+    {\usebeamerfont{footline}\fontsize{7.5}{10}\selectfont
+     \usebeamercolor[fg]{ubc muted}\ubc@tracked{\MakeUppercase{#1}}\par}}%
+  \endgroup}
+
+% \ubclabel{<text>} -- small letterspaced uppercase label (a "kicker")
+\newcommand{\ubclabel}[1]{%
+  {\usebeamerfont{ubc kicker}\usebeamercolor[fg]{ubc kicker}%
+   \ubc@tracked{\MakeUppercase{#1}}}}
+
+% \ubcnumber{<figure>}{<caption>} -- a big number with a short caption below it
+\newcommand{\ubcnumber}[2]{%
+  \begingroup\raggedright
+  {\ubclightfamily\fontsize{30}{32}\selectfont
+   \usebeamercolor[fg]{structure}#1\par}\vskip 1mm
+  {\footnotesize\usebeamercolor[fg]{ubc muted}#2\par}%
+  \endgroup}
+
+% ---- Title page ------------------------------------------------------------------
+% \maketitle (see the outer theme) builds the title frame in a single LaTeX run.
+% \titlepage inside a frame of your own also works; it positions the same
+% artwork with a TikZ overlay, which needs two LaTeX runs.
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)},
+                      inner sep=0pt,outer sep=0pt]
+    \ubc@titleart
+  \end{tikzpicture}}
+
+\mode<all>
+\endinput

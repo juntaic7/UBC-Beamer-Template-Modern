@@ -1,0 +1,397 @@
+% demo.tex -- a tour of the UBC beamer theme.
+% Build:  latexmk demo      (XeLaTeX, see .latexmkrc)   or   xelatex demo  (twice)
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{ubc}
+% \usetheme[titlestyle=bar, sectionpage=light]{ubc}   % see README.md for options
+
+\usepackage{amsmath}
+\usepackage{booktabs}
+
+% a frame that may contain the text \end{frame} inside verbatim material
+\newenvironment{codeframe}
+  {\begin{frame}[fragile,environment=codeframe]}
+  {\end{frame}}
+
+\titlelabel{LaTeX beamer template}
+\title{A beamer theme for UBC}
+\subtitle{Clean, legible slides in the university's visual identity}
+\author{Your Name}
+\institute{Department or unit}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ==============================================================================
+\section{Getting started}
+% ==============================================================================
+
+\begin{codeframe}{A branded deck in a dozen lines}{Compile with XeLaTeX or LuaLaTeX for Open Sans; pdfLaTeX falls back to Helvetica}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.54\textwidth}
+\footnotesize
+\begin{verbatim}
+\documentclass[aspectratio=169]{beamer}
+\usetheme{ubc}
+\title{Main title}
+\subtitle{Second part of the title}
+\author{Your Name}
+\begin{document}
+\maketitle
+\section{Background}
+\begin{frame}{A frame title}
+  Hello, UBC.
+\end{frame}
+\closingframe{Thank you}
+\end{document}
+\end{verbatim}
+\end{column}
+\begin{column}{0.4\textwidth}
+  \begin{block}{What you get}
+    \begin{itemize}
+      \item \verb|\maketitle| builds a two-part cover title
+      \item \verb|\section| adds a divider
+      \item \verb|\closingframe| ends on the UBC signature
+    \end{itemize}
+  \end{block}
+  \small Keep \texttt{assets/} and \texttt{fonts/} next to the theme
+  files and the deck builds anywhere.
+\end{column}
+\end{columns}
+\end{codeframe}
+
+\begin{frame}{Theme options}{Pass them to \texttt{\textbackslash usetheme[...]\{ubc\}} or change them later with \texttt{\textbackslash ubcset\{...\}}}
+  \footnotesize
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Option & Values (default first) & What it does \\
+    \midrule
+    \texttt{titlestyle}   & \texttt{light}, \texttt{dark}, \texttt{bar} & Pale blue, UBC Blue, or publication bar \\
+    \texttt{titlelogo}    & \texttt{crest}, \texttt{tab} & Clear crest or boxed tab on the cover \\
+    \texttt{sectionpage}  & \texttt{dark}, \texttt{light}, \texttt{none} & Divider frame at every section \\
+    \texttt{logo}         & \texttt{crest}, \texttt{none} & UBC crest in the top right corner \\
+    \texttt{sectionlabel} & \texttt{true}, \texttt{false} & Section name above the frame title \\
+    \texttt{progress}     & \texttt{bar}, \texttt{none} & Progress bar along the bottom edge \\
+    \texttt{numbering}    & \texttt{fraction}, \texttt{counter}, \texttt{none} & Frame number in the footer \\
+    \texttt{font}         & \texttt{auto}, \texttt{whitney}, \texttt{opensans}, \texttt{system} & Typeface (XeLaTeX, LuaLaTeX) \\
+    \texttt{math}         & \texttt{serif}, \texttt{sans} & Math font \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ==============================================================================
+\section{Building blocks}
+% ==============================================================================
+
+\begin{frame}{Text and lists}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      Body text is UBC Blue on white. Use \textbf{bold} for weight,
+      \emph{italics} for titles, and \alert{alerted text} for the one thing
+      that must not be missed.
+      \medskip
+      \begin{itemize}
+        \item A first-level point
+        \begin{itemize}
+          \item Supporting detail
+          \begin{itemize}
+            \item Fine print, used sparingly
+          \end{itemize}
+        \end{itemize}
+        \item Another first-level point
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      Numbered steps:
+      \begin{enumerate}
+        \item State the question
+        \item Show the evidence
+        \item Say what it means
+      \end{enumerate}
+      \medskip
+      \begin{description}
+        \item[Tip] One idea per slide.
+        \item[Rule] Larger type beats more words.
+      \end{description}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Blocks}{Three weights, all drawn from the UBC blues}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.31\textwidth}
+      \begin{block}{Block}
+        For definitions, set-up and anything worth framing.
+      \end{block}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{alertblock}{Alert block}
+        For the caveat or the result you want remembered.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{exampleblock}{Example block}
+        For worked examples and side notes.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \bigskip
+  \begin{theorem}[Cauchy]
+    If $f$ is holomorphic on a simply connected domain $D$ and $\gamma$ is a
+    closed curve in $D$, then $\oint_\gamma f(z)\,\mathrm{d}z = 0$.
+  \end{theorem}
+\end{frame}
+
+\begin{frame}{Mathematics}{Serif math by default; \texttt{math=sans} switches to sans serif}
+  A sparse autoencoder reconstructs an activation $\mathbf{x}\in\mathbb{R}^{d}$
+  from a wide, mostly inactive code:
+  \begin{align*}
+    \mathbf{z} &= \operatorname{ReLU}\!\left(W_{\mathrm{enc}}\,(\mathbf{x}-\mathbf{b}_{\mathrm{dec}})+\mathbf{b}_{\mathrm{enc}}\right), &
+    \hat{\mathbf{x}} &= W_{\mathrm{dec}}\,\mathbf{z}+\mathbf{b}_{\mathrm{dec}}, \\[1mm]
+    \mathcal{L} &= \underbrace{\lVert \mathbf{x}-\hat{\mathbf{x}}\rVert_2^2}_{\text{reconstruction}}
+      \;+\; \lambda\,\underbrace{\lVert \mathbf{z}\rVert_1}_{\text{sparsity}} .
+  \end{align*}
+  \begin{alertblock}{Reading the loss}
+    $\lambda$ trades fidelity for sparsity: larger values give fewer active
+    features per input and a larger reconstruction error.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Figures}{Charts look at home when they use the same palette}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \begin{figure}
+        \begin{tikzpicture}[x=8.2mm,y=0.3mm]
+          \foreach \y in {0,25,50,75,100}{
+            \draw[ubcline,line width=.4pt] (0,\y) -- (7.2,\y);
+            \node[left,font=\tiny,text=ubcmuted] at (0,\y) {\y};}
+          \foreach \x in {1,...,7}
+            \node[below,font=\tiny,text=ubcmuted] at (\x,0) {\x};
+          \draw[ubcblue,line width=.5pt] (0,0) -- (7.2,0);
+          \draw[ubc3005,line width=1.4pt,line join=round,densely dashed]
+            plot coordinates {(1,12)(2,19)(3,24)(4,33)(5,37)(6,41)(7,46)}
+            node[right,font=\scriptsize,text=ubcblue] {Baseline};
+          \draw[ubc2935,line width=1.4pt,line join=round]
+            plot coordinates {(1,15)(2,29)(3,41)(4,55)(5,63)(6,69)(7,74)}
+            node[right,font=\scriptsize,text=ubcblue] {Method A};
+          \draw[ubcblue,line width=1.4pt,line join=round]
+            plot coordinates {(1,18)(2,36)(3,55)(4,71)(5,82)(6,89)(7,93)}
+            node[right,font=\scriptsize,text=ubcblue] {Method B};
+          \node[below,font=\tiny,text=ubcmuted] at (3.6,-11) {Training step ($\times 10^{3}$)};
+        \end{tikzpicture}
+        \caption{Placeholder data, with lines labelled directly.}
+      \end{figure}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \ubclabel{Chart colours}
+      \begin{itemize}
+        \item Lead with \textcolor{ubcblue}{\textbf{UBC Blue}} and
+              \textcolor{ubc2935}{\textbf{PMS 2935}}
+        \item Vary the line style as well as the colour
+        \item Save the lightest blues for fills and dark frames
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Tables and big numbers}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.5\textwidth}
+      \begin{table}
+        \small
+        \begin{tabular}{@{}lrrr@{}}
+          \toprule
+          Model & Params & Accuracy & F1 \\
+          \midrule
+          Baseline        &  12M & 81.2 & 0.79 \\
+          Method A        &  12M & 86.9 & 0.85 \\
+          \textbf{Method B} & \textbf{14M} & \textbf{90.4} & \textbf{0.89} \\
+          \bottomrule
+        \end{tabular}
+        \caption{Placeholder results. \texttt{booktabs} rules, no vertical lines.}
+      \end{table}
+    \end{column}
+    \begin{column}{0.2\textwidth}
+      \ubcnumber{7}{brand colours, one palette}
+    \end{column}
+    \begin{column}{0.2\textwidth}
+      \ubcnumber{3}{cover styles to choose from}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Pull quotes}{A serif accent, the way the brand pairs Guardian Egyptian with Whitney}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.62\textwidth}
+      \ubcquote[Put the source here]{Replace this with the one sentence you
+        want the room to remember when the talk is over.}
+    \end{column}
+    \begin{column}{0.3\textwidth}
+      \footnotesize
+      \texttt{\textbackslash ubcquote} sets a quote in Merriweather, the free
+      stand-in the brand rules name for Guardian Egyptian.\footnote{Visual
+      Identity Rules, section 2.4.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+\section{Special frames}
+% ==============================================================================
+
+\begin{frame}[dark]{Dark frames}{Add the \texttt{dark} option to any frame}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      White and the three lightest blues are the text colours that pass
+      WCAG~AA on UBC Blue.
+      \begin{itemize}
+        \item Lists, \alert{alerts} and links adapt
+        \item The crest switches to its white version
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Blocks adapt too}
+        Good for a change of pace, or for images that need a dark surround.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[standout]
+  A standout frame carries one message, and nothing else.
+\end{frame}
+
+\begin{frame}[standout=light]
+  The \emph{light} variant sets it on PMS 2975 \ldots
+\end{frame}
+
+\begin{frame}[standout=bright]
+  \ldots\ and the \emph{bright} variant on PMS 2935.
+\end{frame}
+
+% ==============================================================================
+\section{Brand reference}
+% ==============================================================================
+
+\begin{frame}{Colour palette}{Defined by the theme under these names}
+  \centering
+  \begin{tikzpicture}[x=1mm,y=1mm,
+      sw/.style={anchor=south west,minimum width=19.4mm,minimum height=24mm,inner sep=0pt},
+      nm/.style={anchor=north west,font=\fontsize{6.5}{8}\selectfont\bfseries,inner sep=0pt},
+      hx/.style={anchor=north west,font=\fontsize{6}{7.5}\selectfont,inner sep=0pt}]
+    \foreach \name/\pms/\hex/\tc [count=\i from 0] in {
+        ubcblue/UBC Blue/002145/white,
+        ubc2935/PMS 2935/0055B7/white,
+        ubc3005/PMS 3005/0077C8/white,
+        ubc2995/PMS 2995/00A7E1/ubcblue,
+        ubc298/PMS 298/40B4E5/ubcblue,
+        ubc297/PMS 297/6EC4E8/ubcblue,
+        ubc2975/PMS 2975/97D4E9/ubcblue}{
+      \node[sw,fill=\name] at (\i*20.4,0) {};
+      \node[nm,text=\tc] at (\i*20.4+2,22) {\pms};
+      \node[hx,text=\tc] at (\i*20.4+2,18.4) {\#\hex};
+      \node[hx,text=\tc,anchor=south west] at (\i*20.4+2,2) {\texttt{\name}};
+    }
+  \end{tikzpicture}
+
+  \bigskip
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \raggedright\small
+      \textbf{Primary:} UBC Blue and white.\\
+      \textbf{Secondary:} the six lighter blues, always used together with
+      UBC Blue.
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \raggedright\small
+      Each swatch is labelled in a text colour that meets WCAG~AA on it.
+      A faculty colour may be added as an accent with
+      \texttt{\textbackslash ubcsetaccent\{...\}}.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Typography}{Whitney if you have it, Open Sans if you do not}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      {\ubclightfamily\fontsize{22}{26}\selectfont Light for display\par}
+      \smallskip
+      {\fontsize{14}{18}\selectfont\bfseries Semibold for titles\par}
+      \smallskip
+      Regular for body text, with \emph{italics} and \textbf{bold}.\par
+      \medskip
+      {\ubcseriffamily A serif accent for quotations.\par}
+      \medskip
+      \ubclabel{Letterspaced capitals for labels}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \footnotesize
+      \begin{tabular}{@{}ll@{}}
+        \toprule
+        Brand font & This theme \\
+        \midrule
+        Whitney            & used if installed \\
+        Open Sans          & bundled default \\
+        Guardian Egyptian  & Merriweather \\
+        Arial, Helvetica   & \texttt{font=system} \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Staying on brand}{What the theme takes care of, and what is left to you}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Handled by the theme}
+        \begin{itemize}
+          \item One UBC mark per slide, with clear space
+          \item Blue mark on light, white mark on dark
+          \item Official colours and AA text pairs
+          \item Tab and bar placed by the rules
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{alertblock}{Up to you}
+        \begin{itemize}
+          \item Never stretch, recolour or redraw the logo
+          \item No second UBC logo on a slide
+          \item No text attached to the logo
+          \item Students need approval from Brand and Marketing to use the
+                identity
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\closingframe[your.name@ubc.ca\\ubc.ca]{Thank you}
+
+% ==============================================================================
+\appendix
+% ==============================================================================
+
+\begin{frame}{Backup slides}{Frames after \texttt{\textbackslash appendix} are numbered separately}
+  The progress bar and the frame total stop at the last main frame, so
+  backup material never makes the talk look longer than it is.
+\end{frame}
+
+\begin{frame}{References}
+  \begin{thebibliography}{9}
+    \bibitem{rules} UBC Brand and Marketing.
+      \newblock \emph{UBC Brand: Visual Identity Rules}, version 1.4.
+      \newblock The University of British Columbia, 2024.
+    \bibitem{web} UBC Brand and Marketing.
+      \newblock UBC colour and fonts.
+      \newblock \url{https://brand.ubc.ca/guidelines/downloads/ubc-colour-and-fonts/}
+  \end{thebibliography}
+\end{frame}
+
+\end{document}

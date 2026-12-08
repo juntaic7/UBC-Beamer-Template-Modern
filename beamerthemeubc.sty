@@ -1,0 +1,43 @@
+%% beamerthemeubc.sty
+%% A beamer theme in the visual identity of the University of British Columbia.
+%%
+%%   \usetheme{ubc}                       % defaults
+%%   \usetheme[titlestyle=bar]{ubc}       % see README.md for all options
+%%
+%% Built against the UBC Brand Visual Identity Rules (2024, version 1.4) and
+%% https://brand.ubc.ca/guidelines/downloads/ubc-colour-and-fonts/
+%%
+%% This is an unofficial, community-made template.  The UBC logo, crest and
+%% wordmark are trademarks of The University of British Columbia; using them
+%% is subject to UBC's Visual Identity Policy (GA7).  See README.md.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeubc}[2026/12/07 v1.0 UBC beamer theme]
+
+\RequirePackage{kvoptions}
+\RequirePackage{etoolbox}
+\SetupKeyvalOptions{family=ubc,prefix=ubc@}
+
+\DeclareStringOption[light]{titlestyle}    % light | dark | bar
+\DeclareStringOption[crest]{titlelogo}     % crest | tab  (light and dark covers)
+\DeclareStringOption[dark]{sectionpage}    % dark | light | none
+\DeclareStringOption[crest]{logo}          % crest | none
+\DeclareStringOption[bar]{progress}        % bar | none
+\DeclareStringOption[fraction]{numbering}  % fraction | counter | none
+\DeclareStringOption[true]{sectionlabel}   % true | false
+\DeclareStringOption[auto]{font}           % auto | whitney | opensans | system
+\DeclareStringOption[serif]{math}          % serif | sans
+\DeclareStringOption[assets/]{assetpath}   % folder with the logo files
+\DeclareStringOption[fonts/]{fontpath}     % folder with the bundled fonts
+\ProcessKeyvalOptions*
+
+% Change layout options after the theme is loaded:  \ubcset{titlestyle=dark}
+% (font, math, assetpath and fontpath can only be given to \usetheme.)
+\newcommand{\ubcset}[1]{\setkeys{ubc}{#1}}
+
+\mode<presentation>
+\usecolortheme{ubc}
+\usefonttheme{ubc}
+\useinnertheme{ubc}
+\useoutertheme{ubc}
+\mode<all>
+\endinput

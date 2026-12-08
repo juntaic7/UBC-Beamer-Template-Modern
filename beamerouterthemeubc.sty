@@ -1,0 +1,452 @@
+%% beamerouterthemeubc.sty
+%% Outer theme of the UBC beamer theme: frame title, footline, logo placement,
+%% and the special frames (title, section, standout, closing).
+%%
+%% Logo handling follows the UBC Brand Visual Identity Rules (2024, v1.4):
+%%  * one UBC mark per slide (2.2), never recoloured, distorted or decorated (2.1)
+%%  * clear space of at least half the crest width around the mark (2.1)
+%%  * blue mark on light backgrounds, white mark on dark backgrounds (2.1)
+%%  * publication tab bleeds off the top edge, in a corner, inset from the side (3.5)
+%%  * publication bar sits at the bottom of the cover, at least 0.625in high,
+%%    and is only ever extended or shortened on its right side (3.5)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerouterthemeubc}[2026/12/07 v1.0 UBC beamer outer theme]
+
+\RequirePackage{tikz}
+\RequirePackage{etoolbox}
+
+\providecommand{\ubc@titlestyle}{light}
+\providecommand{\ubc@titlelogo}{crest}
+\providecommand{\ubc@sectionpage}{dark}
+\providecommand{\ubc@logo}{crest}
+\providecommand{\ubc@progress}{bar}
+\providecommand{\ubc@numbering}{fraction}
+\providecommand{\ubc@sectionlabel}{true}
+\providecommand{\ubc@assetpath}{assets/}
+
+\mode<presentation>
+
+% ==============================================================================
+%  Geometry
+% ==============================================================================
+\newlength{\ubc@margin}   \setlength{\ubc@margin}{0.056\paperwidth}
+\newlength{\ubc@cresth}   \setlength{\ubc@cresth}{8.6mm}
+\newlength{\ubc@crestw}   \setlength{\ubc@crestw}{0.7351\ubc@cresth}
+\newlength{\ubc@cresttop} \setlength{\ubc@cresttop}{4.8mm}
+\newlength{\ubc@tabw}     \setlength{\ubc@tabw}{0.118\paperwidth}
+\newlength{\ubc@covercresth} \setlength{\ubc@covercresth}{15mm}
+\newlength{\ubc@covercrestw} \setlength{\ubc@covercrestw}{0.7351\ubc@covercresth}
+\newlength{\ubc@barh}     \setlength{\ubc@barh}{15.875mm}   % 0.625in
+\newlength{\ubc@ribbonh}  \setlength{\ubc@ribbonh}{1.5mm}
+\newlength{\ubc@progressh}\setlength{\ubc@progressh}{0.8mm}
+
+\setbeamersize{text margin left=\ubc@margin,text margin right=\ubc@margin}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+
+\newcommand{\ubc@asset}[1]{\ubc@assetpath#1}
+
+% ==============================================================================
+%  Artwork primitives.  All of them are drawn inside a TikZ picture whose origin
+%  is the bottom-left corner of the slide.
+% ==============================================================================
+% the crest, top right, with its clear space
+\newcommand{\ubc@putcrest}{%
+  \ifdefstring{\ubc@logo}{none}{}{%
+    \node[anchor=north east,inner sep=0pt,outer sep=0pt]
+      at (\paperwidth-\ubc@margin,\paperheight-\ubc@cresttop)
+      {\includegraphics[height=\ubc@cresth]{\ubc@asset{\ubc@crest}}};}}
+
+% the palette ribbon: the six secondary blues in a strip; #1 = its lower edge
+\newcommand{\ubc@ribbonat}[1]{%
+  \begin{scope}[shift={(0pt,#1)}]
+  \fill[ubc2935] (0,0)                 rectangle (0.34\paperwidth,\ubc@ribbonh);
+  \fill[ubc3005] (0.34\paperwidth,0)   rectangle (0.56\paperwidth,\ubc@ribbonh);
+  \fill[ubc2995] (0.56\paperwidth,0)   rectangle (0.72\paperwidth,\ubc@ribbonh);
+  \fill[ubc298]  (0.72\paperwidth,0)   rectangle (0.84\paperwidth,\ubc@ribbonh);
+  \fill[ubc297]  (0.84\paperwidth,0)   rectangle (0.93\paperwidth,\ubc@ribbonh);
+  \fill[ubc2975] (0.93\paperwidth,0)   rectangle (\paperwidth,\ubc@ribbonh);
+  \end{scope}}
+\newcommand{\ubc@ribbon}{\ubc@ribbonat{0pt}}   % along the bottom edge
+
+% a plain UBC Blue band along the bottom edge
+\newcommand{\ubc@blueband}{%
+  \fill[ubcblue] (0,0) rectangle (\paperwidth,\ubc@ribbonh);}
+
+% publication tab hanging from the top edge, right corner   #1 = blue | white
+\newcommand{\ubc@puttab}[1]{%
+  \node[anchor=north east,inner sep=0pt,outer sep=0pt]
+    at (\paperwidth-\ubc@margin,\paperheight)
+    {\includegraphics[width=\ubc@tabw]{\ubc@asset{ubc-tab-top-#1}}};}
+
+% the logo of the light and dark covers   #1 = blue (light cover) | white (dark)
+% titlelogo=crest: the crest on its own, on a clear background, top right,
+%                  with more than half its width of clear space around it
+% titlelogo=tab:   the publication tab hanging from the top edge
+\newcommand{\ubc@putcoverlogo}[1]{%
+  \ifdefstring{\ubc@titlelogo}{tab}{%
+    \ubc@puttab{#1}%
+    \setlength{\ubc@titlewidth}{\dimexpr\paperwidth-2\ubc@margin-\ubc@tabw-9mm\relax}%
+  }{%
+    \node[anchor=north east,inner sep=0pt,outer sep=0pt]
+      at (\paperwidth-\ubc@margin,\paperheight-7mm)
+      {\includegraphics[height=\ubc@covercresth]{\ubc@asset{ubc-crest-#1}}};
+    \setlength{\ubc@titlewidth}{\dimexpr\paperwidth-2\ubc@margin-\ubc@covercrestw-9mm\relax}%
+  }}
+
+% publication bar along the bottom edge   #1 = blue | white, #2 = fill colour
+\newcommand{\ubc@putbar}[2]{%
+  \begin{scope}
+    \clip (0,0) rectangle (\paperwidth,\ubc@barh);
+    \fill[#2] (8.4\ubc@barh,0) rectangle (\paperwidth,\ubc@barh);
+    \node[anchor=south west,inner sep=0pt,outer sep=0pt] at (0,0)
+      {\includegraphics[height=\ubc@barh]{\ubc@asset{ubc-bar-#1}}};
+  \end{scope}}
+
+% ==============================================================================
+%  Background: every frame gets \ubc@frameart
+% ==============================================================================
+\newif\ifubc@special                  % a frame built by the theme itself
+\newcommand{\ubc@frameart}{\ubc@putcrest}
+
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[inner sep=0pt,outer sep=0pt]
+    \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+    \ifbeamer@plainframe
+      \ifubc@special\ubc@frameart\fi  % plain frames of your own stay empty
+    \else
+      \ubc@frameart
+    \fi
+  \end{tikzpicture}}
+
+% ==============================================================================
+%  Frame title
+% ==============================================================================
+\newlength{\ubc@titlereserve}
+\setlength{\ubc@titlereserve}{\dimexpr\ubc@crestw+5mm\relax}
+
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \vbox{%
+    \hsize=\dimexpr\textwidth-\ubc@titlereserve\relax
+    \parindent=0pt \raggedright \hyphenpenalty=10000
+    \ifdefstring{\ubc@sectionlabel}{true}{%
+      \vskip 4.4mm
+      {\usebeamerfont{ubc kicker}\usebeamercolor[fg]{ubc kicker}%
+       \strut\ifx\secname\@empty\else\ubc@tracked{\MakeUppercase{\secname}}\fi\par}%
+      \vskip -0.2mm
+    }{%
+      \vskip 5.6mm
+    }%
+    {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}%
+     \strut\insertframetitle\strut\par}%
+    \ifx\insertframesubtitle\@empty\else
+      \vskip -0.2mm
+      {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}%
+       \strut\insertframesubtitle\strut\par}%
+    \fi
+    \vskip 1.1mm
+    {\usebeamercolor[fg]{ubc rule}\hrule width 11mm height 1.3pt}%
+    \vskip 2.4mm
+  }}
+
+% ==============================================================================
+%  Footline: short title, frame number, progress bar
+% ==============================================================================
+\newif\ifubc@nofoot
+\newif\ifubc@inappendix
+\newcommand{\ubc@mainframes}{\inserttotalframenumber}
+
+\newcommand{\ubc@framenumber}{%
+  \ifdefstring{\ubc@numbering}{none}{}{%
+    {\usebeamerfont{ubc framenumber}\usebeamercolor[fg]{ubc framenumber}%
+     \ifubc@inappendix A\kern.08em\fi\insertframenumber}%
+    \ifdefstring{\ubc@numbering}{fraction}{%
+      \ifubc@inappendix\else\,/\,\ubc@mainframes\fi}{}}}
+
+\newcommand{\ubc@progressbar}{%
+  \ifdefstring{\ubc@progress}{none}{}{%
+    \begingroup
+    \usebeamercolor{ubc progress}%
+    \@tempcnta=\insertframenumber\relax
+    \@tempcntb=\ubc@mainframes\relax
+    \ifnum\@tempcntb<1 \@tempcntb=1 \fi
+    \ifubc@inappendix\@tempcnta=\@tempcntb\fi
+    \ifnum\@tempcnta>\@tempcntb \@tempcnta=\@tempcntb\fi
+    \@tempdima=\dimexpr\paperwidth*\@tempcnta/\@tempcntb\relax
+    \hbox to\paperwidth{%
+      {\color{fg}\vrule width\@tempdima height\ubc@progressh}%
+      {\color{bg}\vrule width\dimexpr\paperwidth-\@tempdima\relax height\ubc@progressh}\hss}%
+    \endgroup}}
+
+\setbeamertemplate{footline}{%
+  \ifubc@nofoot\else
+    \hbox to\paperwidth{%
+      \hskip\ubc@margin
+      \usebeamerfont{footline}\usebeamercolor[fg]{footline}%
+      \insertshorttitle\hfil\ubc@framenumber
+      \hskip\ubc@margin}%
+    \vskip 2.2mm
+    \nointerlineskip
+    \ubc@progressbar
+  \fi}
+
+% frame numbers of the appendix do not count towards the total
+\let\ubc@origappendix\appendix
+\renewcommand{\appendix}{%
+  \immediate\write\@auxout{\string\gdef\string\ubc@mainframes{\the\c@framenumber}}%
+  \global\ubc@inappendixtrue
+  \setcounter{framenumber}{0}%
+  \gdef\secname{}%
+  \ubc@origappendix}
+
+% ==============================================================================
+%  Frame options:  [dark]   [standout]   [standout=light]   [standout=bright]
+% ==============================================================================
+% Beamer frame options are not grouped, so the theme opens a group when one of
+% its options is used and closes it again when the frame is finished.
+\newif\ifubc@framegroup
+\newcommand{\ubc@opengroup}{\ifubc@framegroup\else\begingroup\ubc@framegrouptrue\fi}
+\apptocmd{\beamer@reseteecodes}{\ifubc@framegroup\endgroup\fi}{}{%
+  \PackageWarningNoLine{beamerthemeubc}{Could not patch beamer; the frame
+    options dark and standout will leak into the following frames}}
+
+% keyval is not re-entrant: restore its state after nested \setkeys calls
+% (\hypersetup, the frame option c) so that later frame options still work.
+\newcommand{\ubc@savekv}{\let\ubc@KVprefix\KV@prefix \let\ubc@KVfam\KV@fam}
+\newcommand{\ubc@restorekv}{\let\KV@prefix\ubc@KVprefix \let\KV@fam\ubc@KVfam}
+
+\define@key{beamerframe}{dark}[true]{%
+  \ubc@savekv
+  \ubc@opengroup
+  \ubc@darkpalette
+  \usebeamercolor[fg]{normal text}%
+  \ubc@restorekv}
+
+\define@key{beamerframe}{standout}[dark]{%
+  \ubc@savekv
+  \ubc@opengroup
+  % the secondary blues always appear together with UBC Blue: the light and
+  % bright variants carry a UBC Blue band along the bottom edge
+  \ifstrequal{#1}{light}{\ubc@skypalette
+      \renewcommand{\ubc@frameart}{\ubc@putcrest\ubc@blueband}}{%
+    \ifstrequal{#1}{bright}{\ubc@brightpalette
+        \renewcommand{\ubc@frameart}{\ubc@putcrest\ubc@blueband}}{%
+      \ubc@darkpalette
+      \renewcommand{\ubc@frameart}{\ubc@putcrest\ubc@ribbon}}}%
+  \ubc@nofoottrue
+  \setkeys{beamerframe}{c}%
+  \usebeamercolor[fg]{normal text}%
+  \usebeamerfont{ubc standout}%
+  \raggedright
+  \ubc@restorekv}
+
+% ==============================================================================
+%  Title frame
+% ==============================================================================
+\newlength{\ubc@titlewidth}
+
+% ragged-right text box of a given width; [b] grows upwards, [t] downwards
+\newcommand{\ubc@textbox}[3][b]{%
+  \parbox[#1]{#2}{%
+    % pgf turns \selectfont off between nodes; boxes built there need it back
+    \ifdefined\pgf@selectfontorig\let\selectfont\pgf@selectfontorig\fi
+    \normalfont\raggedright
+    \hyphenpenalty=10000 \exhyphenpenalty=10000 #3}}
+
+% The cover title has two tiers, like the title of a paper:
+%   \title{Main part}  \subtitle{Second part}
+% and an optional small label above it:  \titlelabel{Departmental seminar}
+% All of it is set as one block (label, main part, second part, accent line).
+% The block is centred on \ubc@titlebase, kept inside the room between
+% \ubc@titlelo and \ubc@titlehi, and set in smaller type when a long title
+% would not fit otherwise.
+\newcommand{\inserttitlelabel}{}
+\newcommand{\titlelabel}[1]{\gdef\inserttitlelabel{#1}}
+
+\newsavebox{\ubc@titlebox}
+\newsavebox{\ubc@authorbox}
+\newlength{\ubc@titlelo}
+\newlength{\ubc@titlehi}
+\newlength{\ubc@titley}
+\newlength{\ubc@titlebase}
+\newlength{\ubc@authorbase}
+\newlength{\ubc@footzone}
+\newcommand{\ubc@titlesize}{}
+\newcommand{\ubc@subtitlesize}{}
+
+\newcommand{\ubc@buildtitlebox}[2]{% #1 title colour, #2 subtitle and label colour
+  \sbox{\ubc@titlebox}{\ubc@textbox{\ubc@titlewidth}{%
+    \ifx\inserttitlelabel\@empty\else
+      {\usebeamerfont{ubc title label}\color{#2}%
+       \ubc@tracked{\MakeUppercase{\inserttitlelabel}}\par}%
+      \vskip 2.6mm
+    \fi
+    {\usebeamerfont{title}\ubc@titlesize\color{#1}\inserttitle\par}%
+    \ifx\insertsubtitle\@empty\else
+      \vskip 2.4mm
+      {\usebeamerfont{subtitle}\ubc@subtitlesize\color{#2}\insertsubtitle\par}%
+    \fi
+    \vskip 4.4mm
+    {\color{ubc2995}\hrule width 13mm height 1.8pt}}}}
+
+% shrink the type one step if the block leaves less than 6mm of air
+\newcommand{\ubc@fittitlebox}[4]{% #1 #2 colours, #3 title size, #4 subtitle size
+  \ifdim\dimexpr\ht\ubc@titlebox+\dp\ubc@titlebox\relax
+       >\dimexpr\ubc@titlehi-\ubc@titlelo-6mm\relax
+    \renewcommand{\ubc@titlesize}{#3\selectfont}%
+    \renewcommand{\ubc@subtitlesize}{#4\selectfont}%
+    \ubc@buildtitlebox{#1}{#2}%
+  \fi}
+
+% build, fit and place the title block   #1 title colour, #2 subtitle colour
+\newcommand{\ubc@placetitle}[2]{%
+  \renewcommand{\ubc@titlesize}{}\renewcommand{\ubc@subtitlesize}{}%
+  \ubc@buildtitlebox{#1}{#2}%
+  \ubc@fittitlebox{#1}{#2}{\fontsize{19}{23}}{\fontsize{12.5}{16}}%
+  \ubc@fittitlebox{#1}{#2}{\fontsize{16.5}{20}}{\fontsize{11.5}{15}}%
+  \ubc@fittitlebox{#1}{#2}{\fontsize{14.5}{17.5}}{\fontsize{10.5}{13.5}}%
+  \ubc@fittitlebox{#1}{#2}{\fontsize{12.5}{15}}{\fontsize{9.5}{12.5}}%
+  % centre on \ubc@titlebase, then keep inside the room
+  \setlength{\ubc@titley}{\dimexpr\ubc@titlebase
+      -0.5\ht\ubc@titlebox-0.5\dp\ubc@titlebox\relax}%  bottom edge
+  \ifdim\dimexpr\ubc@titley+\ht\ubc@titlebox+\dp\ubc@titlebox\relax>\ubc@titlehi
+    \setlength{\ubc@titley}{\dimexpr\ubc@titlehi-\ht\ubc@titlebox
+                                    -\dp\ubc@titlebox\relax}%
+  \fi
+  \ifdim\ubc@titley<\ubc@titlelo \setlength{\ubc@titley}{\ubc@titlelo}\fi
+  \node[anchor=south west] at (\ubc@margin,\ubc@titley) {\usebox{\ubc@titlebox}};}
+
+% author, institute and date stacked above \ubc@authorbase; the title block
+% must stay above them   #1 author colour, #2 institute and date colour
+\newcommand{\ubc@authorstack}[2]{%
+  \sbox{\ubc@authorbox}{\ubc@textbox{\ubc@titlewidth}{%
+    \ifx\insertauthor\@empty\else
+      {\usebeamerfont{author}\color{#1}\insertauthor\par}\fi
+    \ifx\insertinstitute\@empty\else
+      {\vskip 0.8mm\usebeamerfont{institute}\color{#2}\insertinstitute\par}\fi
+    \ifx\insertdate\@empty\else
+      {\vskip 0.2mm\usebeamerfont{date}\color{#2}\insertdate\par}\fi}}%
+  \setlength{\ubc@titlelo}{\dimexpr\ubc@authorbase+\ht\ubc@authorbox
+                                   +\dp\ubc@authorbox+4.5mm\relax}%
+  \node[anchor=south west] at (\ubc@margin,\ubc@authorbase) {\usebox{\ubc@authorbox}};}
+
+% author and institute on the left, date on the right, centred in the white
+% zone at the foot of the cover   #1 author colour, #2 institute and date colour
+\newcommand{\ubc@authorrow}[2]{%
+  \sbox{\ubc@authorbox}{\ubc@textbox{0.66\paperwidth}{%
+    \ifx\insertauthor\@empty\else
+      {\usebeamerfont{author}\color{#1}\insertauthor\par}\fi
+    \ifx\insertinstitute\@empty\else
+      {\vskip 0.8mm\usebeamerfont{institute}\color{#2}\insertinstitute\par}\fi}}%
+  \node[anchor=west] at (\ubc@margin,0.5\ubc@footzone) {\usebox{\ubc@authorbox}};
+  \ifx\insertdate\@empty\else
+    \node[anchor=east] at (\paperwidth-\ubc@margin,0.5\ubc@footzone)
+      {\ubc@textbox{0.22\paperwidth}{\raggedleft
+         \usebeamerfont{date}\color{#2}\insertdate\par}};
+  \fi}
+
+\newcommand{\ubc@titleart}{%
+  \setlength{\ubc@titlewidth}{\dimexpr\paperwidth-2\ubc@margin-\ubc@tabw-9mm\relax}%
+  \setlength{\ubc@titlehi}{\dimexpr\paperheight-5.5mm\relax}%
+  \ifdefstring{\ubc@titlestyle}{dark}{%
+    % UBC Blue cover, white crest (or white publication tab)
+    \fill[ubcblue] (0,0) rectangle (\paperwidth,\paperheight);
+    \ubc@putcoverlogo{white}\ubc@ribbon
+    \setlength{\ubc@titlebase}{0.585\paperheight}%
+    \setlength{\ubc@authorbase}{\dimexpr\ubc@ribbonh+7.5mm\relax}%
+    \ubc@authorstack{white}{ubc2975}%
+    \ubc@placetitle{white}{ubc2975}%
+  }{\ifdefstring{\ubc@titlestyle}{bar}{%
+    % pale blue field above the UBC Blue publication bar
+    \fill[ubcfield] (0,\ubc@barh) rectangle (\paperwidth,\paperheight);
+    \fill[white] (0,0) rectangle (\paperwidth,\ubc@barh);  % keyline stays white
+    \ubc@putbar{blue}{ubcblue}%
+    \setlength{\ubc@titlewidth}{\dimexpr\paperwidth-2\ubc@margin-12mm\relax}%
+    \setlength{\ubc@titlebase}{\dimexpr0.5\paperheight+0.5\ubc@barh+9mm\relax}%
+    \setlength{\ubc@authorbase}{\dimexpr\ubc@barh+4.5mm\relax}%
+    \ubc@authorstack{ubcblue}{ubcmuted}%
+    \ubc@placetitle{ubcblue}{ubc2935}%
+  }{%
+    % default: pale blue field with the UBC Blue crest (or tab), the palette
+    % ribbon as a seam, and a white zone at the foot for the author line
+    \setlength{\ubc@footzone}{0.25\paperheight}%
+    \fill[white] (0,0) rectangle (\paperwidth,\ubc@footzone);
+    \fill[ubcfield] (0,\ubc@footzone) rectangle (\paperwidth,\paperheight);
+    \ubc@ribbonat{\ubc@footzone}%
+    \ubc@putcoverlogo{blue}%
+    \setlength{\ubc@titlelo}{\dimexpr\ubc@footzone+\ubc@ribbonh+3mm\relax}%
+    \setlength{\ubc@titlebase}{\dimexpr0.5\paperheight+0.5\ubc@footzone\relax}%
+    \ubc@authorrow{ubcblue}{ubcmuted}%
+    \ubc@placetitle{ubcblue}{ubc2935}%
+  }}}
+
+\renewcommand{\maketitle}{%
+  \ifbeamer@inframe
+    \titlepage
+  \else
+    \begingroup
+      \ubc@specialtrue
+      \renewcommand{\ubc@frameart}{\ubc@titleart}%
+      \begin{frame}[plain,noframenumbering]\end{frame}%
+    \endgroup
+  \fi}
+\let\titleframe\maketitle
+
+% ==============================================================================
+%  Section frames
+% ==============================================================================
+\newcommand{\ubc@sectionart}[2]{% #1 number colour, #2 title colour
+  \ubc@putcrest\ubc@ribbon
+  \node[anchor=south west] at (\ubc@margin,0.52\paperheight)
+    {\usebeamerfont{ubc section number}\color{#1}%
+     \ifnum\insertsectionnumber<10 0\fi\insertsectionnumber};
+  \fill[ubc2995] (\ubc@margin,0.47\paperheight) rectangle ++(13mm,1.5pt);
+  \node[anchor=north west] at (\ubc@margin,0.41\paperheight)
+    {\ubc@textbox[t]{0.76\paperwidth}{%
+       \usebeamerfont{ubc section title}\color{#2}\secname\par}};}
+
+\newcommand{\ubc@sectionframe}{%
+  \begingroup
+    \ubc@specialtrue
+    \ifdefstring{\ubc@sectionpage}{light}{%
+      \ubc@lightpalette
+      \renewcommand{\ubc@frameart}{\ubc@sectionart{ubc2935}{ubcblue}}%
+    }{%
+      \ubc@darkpalette
+      \renewcommand{\ubc@frameart}{\ubc@sectionart{ubc298}{white}}%
+    }%
+    \begin{frame}[plain,noframenumbering]\end{frame}%
+  \endgroup}
+
+\AtBeginSection[]{%
+  \ifdefstring{\ubc@sectionpage}{none}{}{\ubc@sectionframe}}
+
+% ==============================================================================
+%  Closing frame:  \closingframe[<small print>]{<closing line>}
+%  UBC Blue with the Full Signature, as on the last slide of UBC's own template.
+% ==============================================================================
+\newcommand{\ubc@closingart}[2]{%
+  \ubc@ribbon
+  \node[anchor=south west] at (\ubc@margin,0.57\paperheight)
+    {\ubc@textbox{0.8\paperwidth}{%
+       \usebeamerfont{ubc closing}\color{white}#2\par}};
+  \fill[ubc2995] (\ubc@margin,0.52\paperheight) rectangle ++(13mm,1.5pt);
+  \ifstrempty{#1}{}{%
+    \node[anchor=north west] at (\ubc@margin,0.465\paperheight)
+      {\ubc@textbox[t]{0.8\paperwidth}{%
+         \fontsize{9.5}{14}\selectfont\color{ubc2975}#1\par}};}%
+  % Full Signature, bottom left, with generous clear space around it
+  \node[anchor=south west] at (\ubc@margin,\ubc@ribbonh+8mm)
+    {\includegraphics[width=0.44\paperwidth]{\ubc@asset{ubc-signature-white}}};}
+
+\newcommand{\closingframe}[2][]{%
+  \begingroup
+    \ubc@specialtrue
+    \ubc@darkpalette
+    \renewcommand{\ubc@frameart}{\ubc@closingart{#1}{#2}}%
+    \begin{frame}[plain,noframenumbering]\end{frame}%
+  \endgroup}
+
+\mode<all>
+\endinput
