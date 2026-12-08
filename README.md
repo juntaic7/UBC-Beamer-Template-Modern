@@ -1,4 +1,4 @@
-# UBC-Theme Beamer Template Modern
+# UBC Theme Beamer Template
 
 [![Built by Claude](https://img.shields.io/badge/Built_by-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai)
 [![LaTeX beamer](https://img.shields.io/badge/LaTeX-beamer-002145?logo=latex&logoColor=white)](demo.pdf)
@@ -42,7 +42,12 @@ self-contained folder.
 
 Copy `template.tex`, keep it next to the `.sty` files, `assets/` and `fonts/`,
 and build with XeLaTeX: `latexmk template` (or `xelatex template` twice).
-pdfLaTeX also works and falls back to Helvetica. `demo.pdf` shows everything.
+`demo.pdf` shows everything.
+
+> ⚠️ **We recommend XeLaTeX as the compiler.** pdfLaTeX also works, but it
+> sets the text in Helvetica instead of the bundled Open Sans. On Overleaf the
+> default is pdfLaTeX: upload the whole folder and switch the project's
+> compiler to XeLaTeX in the project settings.
 
 ## Options
 

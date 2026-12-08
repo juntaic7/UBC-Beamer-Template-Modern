@@ -127,6 +127,10 @@
 \else  % pdfLaTeX
 % ==============================================================================
   \RequirePackage[T1]{fontenc}
+  % Latin Modern for the serif and monospaced faces: unlike the default
+  % T1 Computer Modern it is available at every size, so pdfLaTeX does not
+  % warn about "size substitutions"
+  \IfFileExists{lmodern.sty}{\RequirePackage{lmodern}}{}
   \RequirePackage[scaled=0.92]{helvet}
   \let\ubclightfamily\sffamily
   \def\ubcheavyfamily{\sffamily\bfseries}

@@ -191,6 +191,11 @@
     \ubc@progressbar
   \fi}
 
+% beamer's \appendix opens a part named \translate{Appendix}; tell hyperref
+% how to write that into the PDF bookmarks, so it does not warn
+% "Token not allowed in a PDF string: removing \translate"
+\pdfstringdefDisableCommands{\def\translate#1{#1}}
+
 % frame numbers of the appendix do not count towards the total
 \let\ubc@origappendix\appendix
 \renewcommand{\appendix}{%
